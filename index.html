@@ -8,40 +8,28 @@
 <title>FAMEWEBADMIN | Super Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
---bg:#080d18;--side:#0c1423;--panel:#111c2e;
---panel2:#172740;--border:#263750;--blue:#2585ff;
---text:#f3f6ff;--muted:#91a3bd;--green:#27d99c;
---red:#ff5870;--yellow:#ffc857
-}
+:root{--bg:#080d18;--side:#0c1423;--panel:#111c2e;--panel2:#172740;--border:#263750;--blue:#2585ff;--text:#f3f6ff;--muted:#91a3bd;--green:#27d99c;--red:#ff5870;--yellow:#ffc857}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,#153765,#080d18 65%)}
 .login-card{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:0 20px 80px #0008}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--blue)}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--blue)}
 .subtitle{color:var(--muted);font-size:12px;margin:10px 0 25px}
 label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
 .field{width:100%;padding:13px;background:#091222;border:1px solid var(--border);color:white;border-radius:9px;outline:none}
 .field:focus{border-color:var(--blue)}
 .primary,.btn{padding:11px 15px;border:0;border-radius:8px;color:white;background:var(--blue);font-weight:bold}
 .primary{width:100%;margin-top:16px;padding:14px}
-.btn{font-size:12px;margin:3px}
-.btn.gray{background:#34435a}.btn.red{background:#a82e45}
-.btn.green{background:#087c60}.btn.yellow{background:#8b661b}
+.btn{font-size:12px;margin:3px}.btn.gray{background:#34435a}.btn.red{background:#a82e45}.btn.green{background:#087c60}.btn.yellow{background:#8b661b}
 button:disabled{opacity:.5;cursor:not-allowed}
 .message{color:var(--red);font-size:13px;margin-top:12px;line-height:1.5}
 .sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--side);border-right:1px solid var(--border);padding:23px 14px;display:flex;flex-direction:column;z-index:5}
 .brand{padding:5px 12px 24px}.brand small{display:block;color:var(--muted);margin-top:7px;font-size:10px}
 .nav-label{font-size:10px;color:#71849f;font-weight:bold;letter-spacing:1.5px;padding:15px 12px 8px}
 .nav button{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;color:#a8b8d0;text-align:left;margin:3px 0;font-size:13px}
-.nav button.active,.nav button:hover{background:#142b4b;color:white}
-.nav button.active{border-left:3px solid var(--blue)}
-.side-bottom{margin-top:auto}
-.admin-chip{border-top:1px solid var(--border);padding:16px 8px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.nav button.active,.nav button:hover{background:#142b4b;color:white}.nav button.active{border-left:3px solid var(--blue)}
+.side-bottom{margin-top:auto}.admin-chip{border-top:1px solid var(--border);padding:16px 8px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .logout{margin-top:12px;background:none;border:0;color:#ff7186;padding:9px}
 .main{margin-left:245px;padding:27px 30px;min-height:100vh}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:27px}
@@ -49,21 +37,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .status{font-size:11px;color:var(--green);background:#10352e;padding:9px 12px;border-radius:20px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0}
-.stat-name{color:var(--muted);font-size:11px}
-.stat-value{font-size:28px;font-weight:bold;margin:12px 0 5px}
-.stat-note{font-size:11px;color:#71849f}
-.section-title{font-size:17px;margin:25px 0 13px}
-.panel{margin-bottom:15px}.panel h3{font-size:15px;margin:0 0 14px}
+.stat-name{color:var(--muted);font-size:11px}.stat-value{font-size:28px;font-weight:bold;margin:12px 0 5px}.stat-note{font-size:11px;color:#71849f}
+.section-title{font-size:17px;margin:25px 0 13px}.panel{margin-bottom:15px}.panel h3{font-size:15px;margin:0 0 14px}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .quick{background:var(--panel2);border:1px solid var(--border);padding:16px;border-radius:11px;color:white;text-align:left}
 .quick b{display:block;font-size:13px;margin-bottom:7px}.quick small{color:var(--muted)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.toolbar .field{flex:1;min-width:150px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:550px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar .field{flex:1;min-width:150px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:550px}
 th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-td{max-width:260px;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}td{max-width:260px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:12px;line-height:1.6}
 .tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#1d3554;color:#9dc9ff;font-size:10px}
 .empty{text-align:center;padding:25px;color:var(--muted);font-size:13px;line-height:1.7}
@@ -71,14 +53,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d4ff;font-size:11px;max
 .modal{position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:15px}
 .modal-box{background:var(--panel);border:1px solid var(--border);border-radius:15px;width:min(700px,100%);max-height:90vh;overflow:auto;padding:20px}
 .modal-box textarea{width:100%;min-height:260px;resize:vertical;background:#091222;color:white;border:1px solid var(--border);padding:12px;border-radius:8px;font:12px monospace}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0}
+.badge-option{border:1px solid var(--border);background:var(--panel2);padding:13px;border-radius:10px;color:white;text-align:left}
+.badge-option.selected{border-color:var(--blue);background:#15345a}
+.badge-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#234b78;margin-right:8px;font-size:15px}
+.badge-icon.red{background:#bd2946}.badge-icon.gold{background:#8b661b}.badge-icon.green{background:#087c60}
+.creator-box{background:#091222;border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:14px}
 .mobile-header,.bottom-nav{display:none}
 #toast{position:fixed;right:18px;bottom:18px;background:#15375c;padding:13px 18px;border-radius:10px;z-index:50;font-size:13px;max-width:90%}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.main{padding:22px}}
 @media(max-width:600px){
 .sidebar{display:none}.main{margin:0;padding:15px 13px 95px}
 .mobile-header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--side);border-bottom:1px solid var(--border)}
-.mobile-header .logo{font-size:18px}
-.topbar{margin:20px 0}.topbar h1{font-size:21px}
+.mobile-header .logo{font-size:18px}.topbar{margin:20px 0}.topbar h1{font-size:21px}
 .grid{gap:9px}.card{padding:13px}.stat-value{font-size:23px}
 .quick-grid{grid-template-columns:repeat(2,1fr)}.quick{padding:13px}
 .panel{padding:14px}
@@ -95,10 +82,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d4ff;font-size:11px;max
 <div class="logo">FAME<span>WEB</span> ADMIN</div>
 <div class="subtitle">SUPER ADMINISTRATION PORTAL</div>
 <form id="loginForm">
-<label>Email address</label>
-<input class="field" id="email" type="email" required autocomplete="username" placeholder="Admin email">
-<label>Password</label>
-<input class="field" id="password" type="password" required autocomplete="current-password" placeholder="Password">
+<label>Email address</label><input class="field" id="email" type="email" required autocomplete="username" placeholder="Admin email">
+<label>Password</label><input class="field" id="password" type="password" required autocomplete="current-password" placeholder="Password">
 <button class="primary" id="loginBtn">Secure Login →</button>
 <div id="loginError" class="message"></div>
 </form>
@@ -144,10 +129,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d4ff;font-size:11px;max
 <h3 id="modalTitle">Edit Record</h3>
 <p class="muted">Only change fields you understand. Database security policies still apply.</p>
 <textarea id="jsonEditor" spellcheck="false"></textarea>
-<div class="toolbar">
-<button class="btn green" id="saveJson">Save Changes</button>
-<button class="btn gray" id="closeModal">Cancel</button>
-</div>
+<div class="toolbar"><button class="btn green" id="saveJson">Save Changes</button><button class="btn gray" id="closeModal">Cancel</button></div>
 </div>
 </div>
 <div id="toast" class="hidden"></div>
@@ -159,15 +141,20 @@ const URL="https://iucfbaedwkoafklwrdwt.supabase.co";
 const KEY="sb_publishable_iQph8YKaQh7naUmv7m1_gw_bJuwzJKC";
 const $=id=>document.getElementById(id);
 const db=window.supabase.createClient(URL,KEY);
-let user=null,currentPage="dashboard",currentTable="",editing=null;
-let rows=[],toastTimer=null;
 
+let user=null,currentPage="dashboard",currentTable="",rows=[],viewRows=[],editing=null,toastTimer=null;
+const badgeNames=["Verified","Elite","Selected","Premium","Star Creator","Trending","Top Creator","Rising Creator","OG Creator","Partner","Supporter","Legend","Gamer"];
+const badgeStyles={
+"Verified":["✓","green"],"Elite":["◆","gold"],"Selected":["★","red"],"Premium":["✦","gold"],
+"Star Creator":["★","gold"],"Trending":["↗","green"],"Top Creator":["♛","gold"],
+"Rising Creator":["↑","green"],"OG Creator":["OG","gold"],"Partner":["✧","green"],
+"Supporter":["♥","red"],"Legend":["♛","gold"],"Gamer":["⚔","green"]
+};
 const config={
 users:{table:"profiles",title:"Users Management"},
 videos:{table:"videos",title:"Videos Management"},
 reports:{table:"reports",title:"Reports Management"},
 monetization:{table:"fameweb_monetization_applications",title:"Monetization"},
-badges:{table:"profiles",title:"Creator Badges"},
 spotlight:{table:"fameweb_creator_spotlights",title:"Spotlight Videos"},
 activity:{table:"fameweb_admin_audit_logs",title:"Activity Logs"}
 };
@@ -175,9 +162,6 @@ const titles={dashboard:"Dashboard",settings:"Admin Settings"};
 const candidates={
 id:["id","user_id","video_id","report_id","application_id","uuid"],
 status:["status","application_status","report_status","state"],
-suspend:["is_suspended","suspended","is_banned","banned"],
-username:["username","user_name","handle"],
-badge:["badge","badge_type","creator_badge","verification_badge"],
 created:["created_at","updated_at"]
 };
 
@@ -188,33 +172,26 @@ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hid
 function esc(v){
 return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function pretty(v){
-if(v===null)return "null";
-if(typeof v==="object")return JSON.stringify(v);
-return String(v);
-}
-function firstKey(obj,list){
-return list.find(k=>Object.prototype.hasOwnProperty.call(obj,k));
-}
+function pretty(v){return v===null?"null":typeof v==="object"?JSON.stringify(v):String(v);}
+function firstKey(obj,list){return list.find(k=>Object.prototype.hasOwnProperty.call(obj,k));}
 async function adminCheck(u){
 const {data,error}=await db.from("fameweb_admins").select("user_id").eq("user_id",u.id).maybeSingle();
-if(error)throw error;
-return !!data;
+if(error)throw error;return !!data;
 }
-function showLogin(){
-$("app").classList.add("hidden");$("login").classList.remove("hidden");
-}
+function showLogin(){$("app").classList.add("hidden");$("login").classList.remove("hidden");}
 function showApp(u){
 user=u;$("login").classList.add("hidden");$("app").classList.remove("hidden");
 $("adminEmail").textContent=u.email||u.id;openPage("dashboard");
 }
 async function load(table,limit=100){
 const {data,error}=await db.from(table).select("*").limit(limit);
-if(error)throw error;
-return data||[];
+if(error)throw error;return data||[];
 }
 function countCard(name,value,note){
 return `<div class="card"><div class="stat-name">${esc(name)}</div><div class="stat-value">${esc(value)}</div><div class="stat-note">${esc(note)}</div></div>`;
+}
+function quick(page,title,sub){
+return `<button class="quick" data-page="${page}"><b>${title}</b><small>${sub}</small></button>`;
 }
 async function dashboard(){
 $("content").innerHTML=`<div class="grid" id="stats">${countCard("USERS","...","Registered profiles")}${countCard("VIDEOS","...","Uploaded videos")}${countCard("REPORTS","...","Submitted reports")}${countCard("MONETIZATION","...","Applications")}</div>
@@ -227,51 +204,46 @@ ${quick("monetization","＄ Monetization","Creator applications")}
 ${quick("badges","✦ Creator Badges","Assign creator badges")}
 ${quick("spotlight","◈ Spotlight","Sponsored videos")}
 </div></div>
-<div class="panel"><h3>System Overview</h3><div class="muted">Connected to Supabase. Statistics are read from your existing tables. Actions depend on database columns and Row Level Security policies.</div></div>`;
+<div class="panel"><h3>System Overview</h3><div class="muted">Connected to Supabase. Admin actions use your database permissions and security policies.</div></div>`;
 const tables=["profiles","videos","reports","fameweb_monetization_applications"];
 const results=await Promise.all(tables.map(async t=>{
 try{const {count,error}=await db.from(t).select("*",{count:"exact",head:true});if(error)throw error;return count??0;}
 catch(e){return "Unavailable";}
 }));
-const names=["USERS","VIDEOS","REPORTS","MONETIZATION"];
-$("stats").innerHTML=names.map((n,i)=>countCard(n,results[i],tables[i])).join("");
-}
-function quick(page,title,sub){
-return `<button class="quick" data-page="${page}"><b>${title}</b><small>${sub}</small></button>`;
+$("stats").innerHTML=["USERS","VIDEOS","REPORTS","MONETIZATION"].map((n,i)=>countCard(n,results[i],tables[i])).join("");
 }
 function tableHTML(data,table,page){
 if(!data.length)return `<div class="empty">No records found in ${esc(table)} or access is restricted.</div>`;
 const keys=[...new Set(data.flatMap(r=>Object.keys(r)))].slice(0,7);
 return `<div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join("")}<th>Actions</th></tr></thead><tbody>
-${data.map((r,i)=>`<tr>${keys.map(k=>`<td>${esc(pretty(r[k]).slice(0,120))}</td>`).join("")}
-<td><button class="btn" data-edit="${i}">View / Edit</button>
-${page==="users"?`<button class="btn yellow" data-suspend="${i}">Suspend</button>`:""}
-${page==="reports"?`<button class="btn green" data-resolve="${i}">Resolve</button><button class="btn gray" data-dismiss="${i}">Dismiss</button>`:""}
-${page==="monetization"?`<button class="btn green" data-approve="${i}">Approve</button><button class="btn red" data-reject="${i}">Reject</button>`:""}
-${page==="videos"?`<button class="btn red" data-delete="${i}">Delete</button>`:""}
-</td></tr>`).join("")}
-</tbody></table></div>`;
+${data.map((r,i)=>`<tr>${keys.map(k=>`<td>${esc(pretty(r[k]).slice(0,120))}</td>`).join("")}<td>
+<button class="btn" data-action="edit" data-index="${i}">View / Edit</button>
+${page==="users"?`<button class="btn yellow" data-action="suspend" data-index="${i}">Suspend / Restore</button>`:""}
+${page==="reports"?`<button class="btn green" data-action="resolve" data-index="${i}">Resolve</button><button class="btn gray" data-action="dismiss" data-index="${i}">Dismiss</button>`:""}
+${page==="monetization"?`<button class="btn green" data-action="approve" data-index="${i}">Approve</button><button class="btn red" data-action="reject" data-index="${i}">Reject</button>`:""}
+${page==="videos"?`<button class="btn red" data-action="delete" data-index="${i}">Delete</button>`:""}
+</td></tr>`).join("")}</tbody></table></div>`;
 }
 function pageDescription(page){
 const d={
-users:"Browse creator profiles. Suspend actions require an existing suspension field.",
-videos:"Browse videos. Deleting a video permanently removes that database row.",
+users:"Browse creator profiles. Suspend or restore accounts using the FAMEWEB moderation system.",
+videos:"Browse uploaded videos. Deleting permanently removes the selected database row.",
 reports:"Review reports and update their status when a status column exists.",
 monetization:"Review applications and approve or reject using an existing status column.",
-badges:"Find a creator and edit their badge field if one already exists in profiles.",
-spotlight:"View your Spotlight records. Add or edit records through the JSON editor.",
+spotlight:"View Spotlight records. Add or edit records through the JSON editor.",
 activity:"Review recorded admin activity."
-};
-return d[page]||"Manage database records.";
+};return d[page]||"Manage database records.";
 }
 async function openPage(page){
-if(page!=="dashboard"&&page!=="settings"&&!config[page])return;
+if(page!=="dashboard"&&page!=="settings"&&page!=="badges"&&!config[page])return;
 currentPage=page;
-$("pageTitle").textContent=config[page]?.title||titles[page];
+$("pageTitle").textContent=page==="badges"?"Creator Badges":config[page]?.title||titles[page];
 document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
 if(page==="dashboard"){await dashboard();return;}
+if(page==="badges"){badgePage();return;}
 if(page==="settings"){
-$("content").innerHTML=`<div class="panel"><h3>Admin Account</h3><p class="muted">Signed in as ${esc(user.email||user.id)}</p><p class="muted">Admin User ID: ${esc(user.id)}</p><button class="btn gray" id="refreshBtn">Refresh Session</button><button class="btn red" id="settingsLogout">Logout</button></div><div class="panel"><h3>Database Connection</h3><p class="muted">Supabase project: ${esc(URL)}</p><span class="tag">Publishable key</span><p class="muted">Your database's Row Level Security policies control which records and actions are available.</p></div>`;
+$("content").innerHTML=`<div class="panel"><h3>Admin Account</h3><p class="muted">Signed in as ${esc(user.email||user.id)}</p><p class="muted">Admin User ID: ${esc(user.id)}</p><button class="btn gray" id="refreshBtn">Refresh Session</button><button class="btn red" id="settingsLogout">Logout</button></div>
+<div class="panel"><h3>Database Connection</h3><p class="muted">Supabase project: ${esc(URL)}</p><span class="tag">Publishable key</span><p class="muted">Your database Row Level Security policies control access.</p></div>`;
 $("refreshBtn").onclick=()=>location.reload();$("settingsLogout").onclick=logout;return;
 }
 currentTable=config[page].table;
@@ -285,25 +257,18 @@ $("search").oninput=filterRows;
 }
 async function fetchPage(){
 $("tableArea").innerHTML="Loading...";
-try{
-rows=await load(currentTable,200);
-renderRows(rows);
-}catch(e){
-rows=[];$("tableArea").innerHTML=`<div class="empty">Could not load ${esc(currentTable)}.<br>${esc(e.message)}<br><br>Check table permissions and RLS policies.</div>`;
+try{rows=await load(currentTable,200);filterRows();}
+catch(e){rows=[];viewRows=[];$("tableArea").innerHTML=`<div class="empty">Could not load ${esc(currentTable)}.<br>${esc(e.message)}<br><br>Check table permissions and RLS policies.</div>`;}
 }
-}
-function renderRows(data){
-$("tableArea").innerHTML=tableHTML(data,currentTable,currentPage);
-}
+function renderRows(data){viewRows=data;$("tableArea").innerHTML=tableHTML(data,currentTable,currentPage);}
 function filterRows(){
-const q=$("search").value.toLowerCase();
+const q=($("search")?.value||"").toLowerCase();
 renderRows(rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q)));
 }
 function openEditor(index){
-editing=index===null?null:rows[index];
+editing=index===null?null:viewRows[index];
 $("modalTitle").textContent=editing?"Edit Database Record":"Add Database Record";
-$("jsonEditor").value=JSON.stringify(editing||{},null,2);
-$("modal").classList.remove("hidden");
+$("jsonEditor").value=JSON.stringify(editing||{},null,2);$("modal").classList.remove("hidden");
 }
 function closeEditor(){$("modal").classList.add("hidden");editing=null;}
 async function saveEditor(){
@@ -314,42 +279,37 @@ try{
 let query;
 if(editing){
 const idKey=firstKey(editing,candidates.id);
-if(!idKey){toast("Cannot update safely: no recognized ID field in this record.");return;}
-const changes={...obj};
-delete changes[idKey];
+if(!idKey){toast("Cannot update safely: no recognized ID field.");return;}
+const changes={...obj};delete changes[idKey];
 query=db.from(currentTable).update(changes).eq(idKey,editing[idKey]);
-}else{
-query=db.from(currentTable).insert(obj);
-}
-const {error}=await query;
-if(error)throw error;
+}else query=db.from(currentTable).insert(obj);
+const {error}=await query;if(error)throw error;
 closeEditor();toast("Database saved successfully.");await fetchPage();
 }catch(e){toast("Save failed: "+e.message);}
 }
 async function updateStatus(row,status){
-const key=firstKey(row,candidates.status);
-if(!key){toast("No recognized status column in this record. No change made.");return;}
-const idKey=firstKey(row,candidates.id);
-if(!idKey){toast("No recognized ID field. No change made.");return;}
+const key=firstKey(row,candidates.status),idKey=firstKey(row,candidates.id);
+if(!key){toast("No recognized status column. No change made.");return;}
+if(!idKey){toast("No recognized ID field.");return;}
 if(!confirm(`Change ${key} to "${status}"?`))return;
 try{
 const {error}=await db.from(currentTable).update({[key]:status}).eq(idKey,row[idKey]);
-if(error)throw error;
-toast("Status updated.");await fetchPage();
+if(error)throw error;toast("Status updated.");await fetchPage();
 }catch(e){toast("Update failed: "+e.message);}
 }
-async function suspendUser(row,index){
-const key=firstKey(row,candidates.suspend);
-if(!key){toast("No existing suspension column found. No change made.");return;}
-const idKey=firstKey(row,candidates.id);
-if(!idKey){toast("No recognized user ID field. No change made.");return;}
-const next=!Boolean(row[key]);
-if(!confirm(`${next?"Suspend":"Unsuspend"} this account?`))return;
+async function suspendUser(row){
+const id=row.id||row.user_id;
+if(!id){toast("Could not find this creator's user ID.");return;}
+const reason=prompt("Suspension reason (optional):","Violation of FAMEWEB rules");
+if(reason===null)return;
+const suspending=confirm("OK = SUSPEND account. Cancel = UNSUSPEND account.");
 try{
-const {error}=await db.from("profiles").update({[key]:next}).eq(idKey,row[idKey]);
+const {error}=await db.rpc("fameweb_admin_set_suspension",{
+p_user_id:id,p_suspend:suspending,p_reason:reason
+});
 if(error)throw error;
-toast(next?"Account suspended.":"Account unsuspended.");await fetchPage();
-}catch(e){toast("Account update failed: "+e.message);}
+toast(suspending?"Creator suspended.":"Creator unsuspended.");
+}catch(e){toast("Moderation failed: "+e.message);}
 }
 async function deleteRow(row){
 const idKey=firstKey(row,candidates.id);
@@ -357,40 +317,122 @@ if(!idKey){toast("Cannot safely delete: no recognized ID field.");return;}
 if(!confirm("Permanently delete this database record? This cannot be undone."))return;
 try{
 const {error}=await db.from(currentTable).delete().eq(idKey,row[idKey]);
-if(error)throw error;
-toast("Record deleted.");await fetchPage();
+if(error)throw error;toast("Record deleted.");await fetchPage();
 }catch(e){toast("Delete failed: "+e.message);}
 }
-async function badgeAction(row){
-const key=firstKey(row,candidates.badge);
-if(!key){toast("No badge column found in profiles. No change made.");openEditor(rows.indexOf(row));return;}
-const value=prompt("Enter badge value (e.g. verified, selected, creator):",row[key]||"");
-if(value===null)return;
-const idKey=firstKey(row,candidates.id);
-if(!idKey){toast("No recognized profile ID.");return;}
-try{
-const {error}=await db.from("profiles").update({[key]:value||null}).eq(idKey,row[idKey]);
-if(error)throw error;
-toast("Badge updated.");await fetchPage();
-}catch(e){toast("Badge update failed: "+e.message);}
+
+/* CREATOR BADGES */
+function badgeMarkup(name){
+const s=badgeStyles[name]||["✦","green"];
+return `<span class="badge-icon ${s[1]}">${esc(s[0])}</span>`;
 }
+function badgePage(){
+$("content").innerHTML=`<div class="panel">
+<h3>✦ Creator Badge Management</h3>
+<p class="muted">Search a creator by username, select a badge and assign it. The creator will receive a notification.</p>
+<div class="toolbar"><input class="field" id="creatorSearch" placeholder="Enter creator username (without @)"><button class="btn" id="findCreator">Search Creator</button></div>
+<div id="creatorResult" class="empty">Search for a creator to manage their badges.</div>
+</div>`;
+$("findCreator").onclick=searchCreator;
+$("creatorSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchCreator();});
+}
+let selectedCreator=null,selectedBadge=null;
+async function searchCreator(){
+const q=$("creatorSearch").value.trim().replace(/^@/,"");
+if(!q){toast("Enter a username first.");return;}
+$("creatorResult").innerHTML="Searching...";
+try{
+const {data,error}=await db.from("profiles").select("id,username,full_name,avatar_url").ilike("username",q).limit(10);
+if(error)throw error;
+if(!data?.length){$("creatorResult").innerHTML=`<div class="empty">No creator found with username @${esc(q)}.</div>`;return;}
+if(data.length>1){
+$("creatorResult").innerHTML=`<p class="muted">Multiple matches found. Select the correct creator:</p>`+
+data.map((p,i)=>`<button class="quick" style="width:100%;margin:5px 0" data-creator-index="${i}"><b>@${esc(p.username||"unknown")}</b><small>${esc(p.full_name||"")}</small></button>`).join("");
+window._badgeSearchResults=data;return;
+}
+await selectCreator(data[0]);
+}catch(e){$("creatorResult").innerHTML=`<div class="empty">Search failed: ${esc(e.message)}</div>`;}
+}
+async function selectCreator(p){
+selectedCreator=p;selectedBadge=null;
+const host=$("creatorResult");
+host.innerHTML=`<div class="creator-box">
+<h3>Creator: @${esc(p.username||"unknown")}</h3>
+<p class="muted">${esc(p.full_name||"No full name")} · ${esc(p.id)}</p>
+<h3 style="margin-top:20px">Select Badge</h3>
+<div class="badge-grid">${badgeNames.map(n=>`<button class="badge-option" data-badge="${esc(n)}">${badgeMarkup(n)}${esc(n)}</button>`).join("")}</div>
+<div class="toolbar"><button class="btn green" id="assignBadge" disabled>＋ Assign Selected Badge</button></div>
+<hr style="border-color:var(--border);margin:20px 0">
+<h3>Assigned Badges</h3><div id="assignedBadges" class="muted">Loading badges...</div>
+</div>`;
+host.querySelectorAll("[data-badge]").forEach(b=>b.onclick=()=>{
+selectedBadge=b.dataset.badge;
+host.querySelectorAll("[data-badge]").forEach(x=>x.classList.toggle("selected",x===b));
+$("assignBadge").disabled=false;
+});
+$("assignBadge").onclick=assignBadge;
+await loadAssignedBadges();
+}
+async function loadAssignedBadges(){
+const box=$("assignedBadges");
+try{
+const {data,error}=await db.from("fameweb_creator_badges").select("*").eq("user_id",selectedCreator.id).order("awarded_at",{ascending:false});
+if(error)throw error;
+if(!data?.length){box.innerHTML="No badges assigned yet.";return;}
+box.innerHTML=data.map(b=>`<div class="creator-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div>${badgeMarkup(b.badge_type)}<b>${esc(b.badge_type)}</b><div class="muted">Awarded: ${esc(b.awarded_at||"")}</div></div>
+<button class="btn red" data-remove-badge="${esc(b.badge_type)}">Remove</button>
+</div>`).join("");
+box.querySelectorAll("[data-remove-badge]").forEach(btn=>btn.onclick=()=>removeBadge(btn.dataset.removeBadge));
+}catch(e){box.innerHTML=`Could not load badges: ${esc(e.message)}`;}
+}
+async function assignBadge(){
+if(!selectedCreator||!selectedBadge)return;
+if(!confirm(`Assign ${selectedBadge} badge to @${selectedCreator.username}?`))return;
+try{
+const {error}=await db.rpc("fameweb_admin_set_badge",{
+p_user_id:selectedCreator.id,p_badge_type:selectedBadge,p_award:true
+});
+if(error)throw error;
+toast(`${selectedBadge} badge assigned.`);
+selectedBadge=null;$("assignBadge").disabled=true;
+await loadAssignedBadges();
+}catch(e){toast("Badge assignment failed: "+e.message);}
+}
+async function removeBadge(name){
+if(!confirm(`Remove ${name} badge from @${selectedCreator.username}?`))return;
+try{
+const {error}=await db.rpc("fameweb_admin_set_badge",{
+p_user_id:selectedCreator.id,p_badge_type:name,p_award:false
+});
+if(error)throw error;
+toast("Badge removed.");await loadAssignedBadges();
+}catch(e){toast("Badge removal failed: "+e.message);}
+}
+
+/* CLICK HANDLERS */
 document.addEventListener("click",async e=>{
 const nav=e.target.closest("[data-page]");
 if(nav){await openPage(nav.dataset.page);return;}
-const el=e.target.closest("[data-edit],[data-delete],[data-suspend],[data-resolve],[data-dismiss],[data-approve],[data-reject]");
-if(!el)return;
-const index=Number(el.dataset.edit??el.dataset.delete??el.dataset.suspend??el.dataset.resolve??el.dataset.dismiss??el.dataset.approve??el.dataset.reject);
-const row=rows[index];if(!row)return;
-if(el.hasAttribute("data-edit"))openEditor(index);
-else if(el.hasAttribute("data-delete"))deleteRow(row);
-else if(el.hasAttribute("data-suspend"))suspendUser(row,index);
-else if(el.hasAttribute("data-resolve"))updateStatus(row,"resolved");
-else if(el.hasAttribute("data-dismiss"))updateStatus(row,"dismissed");
-else if(el.hasAttribute("data-approve"))updateStatus(row,"approved");
-else if(el.hasAttribute("data-reject"))updateStatus(row,"rejected");
+const creatorBtn=e.target.closest("[data-creator-index]");
+if(creatorBtn){
+const p=window._badgeSearchResults?.[Number(creatorBtn.dataset.creatorIndex)];
+if(p)await selectCreator(p);return;
+}
+const action=e.target.closest("[data-action]");
+if(!action)return;
+const row=viewRows[Number(action.dataset.index)];if(!row)return;
+switch(action.dataset.action){
+case "edit":openEditor(Number(action.dataset.index));break;
+case "delete":await deleteRow(row);break;
+case "suspend":await suspendUser(row);break;
+case "resolve":await updateStatus(row,"resolved");break;
+case "dismiss":await updateStatus(row,"dismissed");break;
+case "approve":await updateStatus(row,"approved");break;
+case "reject":await updateStatus(row,"rejected");break;
+}
 });
-$("saveJson").onclick=saveEditor;
-$("closeModal").onclick=closeEditor;
+$("saveJson").onclick=saveEditor;$("closeModal").onclick=closeEditor;
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeEditor();});
 async function logout(){
 try{const {error}=await db.auth.signOut();if(error)throw error;user=null;showLogin();toast("Logged out.");}
@@ -407,9 +449,7 @@ showApp(data.user);
 }catch(err){$("loginError").textContent=err.message;}
 finally{b.disabled=false;b.textContent="Secure Login →";}
 });
-db.auth.onAuthStateChange((event)=>{
-if(event==="SIGNED_OUT"){user=null;showLogin();}
-});
+db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){user=null;showLogin();}});
 async function init(){
 try{
 const {data,error}=await db.auth.getSession();if(error)throw error;
@@ -423,4 +463,3 @@ init();
 </script>
 </body>
 </html>
-
