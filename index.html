@@ -437,6 +437,10 @@ if(page==="badges"){
 badgePage();
 return;
 }
+if(page==="monetization"){
+await monetizationPage();
+return;
+}
 
 if(page==="spotlight"){
 await spotlightPage();
@@ -859,6 +863,215 @@ toast("Badge removal failed: "+e.message);
 }
 }
 
+/* MANUAL CREATOR MONETIZATION */
+
+let monetizationCreator = null;
+let monetizationSearchResults = [];
+
+async function monetizationPage(){
+
+$("content").innerHTML = `
+<div class="panel">
+  <h3>💰 Creator Monetization Control</h3>
+  <p class="muted">
+    Search any creator by username and manually monetize or demonetize their channel.
+  </p>
+  <div class="toolbar">
+    <input class="field" id="monCreatorSearch"
+      placeholder="Enter creator username (without @)">
+    <button class="btn" id="monCreatorFind">Search Creator</button>
+  </div>
+  <div id="monCreatorResult" class="empty">
+    Search a creator to manage monetization.
+  </div>
+</div>
+
+<div class="panel">
+  <h3>How it works</h3>
+  <p class="muted">
+    Monetization changes are saved to the FAMEWEB database.
+    The creator's notification will be shown on their FAMEWEB account
+    when the main website notification feature is connected.
+  </p>
+</div>
+`;
+
+$("monCreatorFind").onclick = findMonetizationCreator;
+
+$("monCreatorSearch").addEventListener("keydown",e=>{
+  if(e.key==="Enter") findMonetizationCreator();
+});
+}
+
+async function findMonetizationCreator(){
+
+const q = $("monCreatorSearch").value.trim().replace(/^@/,"");
+
+if(!q){
+  toast("Enter a creator username first.");
+  return;
+}
+
+$("monCreatorResult").innerHTML = "Searching creator...";
+
+try{
+
+  const {data,error} = await db.from("profiles")
+    .select("id,username,full_name,avatar_url")
+    .ilike("username",q)
+    .limit(10);
+
+  if(error) throw error;
+
+  if(!data || !data.length){
+    $("monCreatorResult").innerHTML =
+      `<div class="empty">No creator found with username @${esc(q)}.</div>`;
+    return;
+  }
+
+  monetizationSearchResults = data;
+
+  if(data.length > 1){
+
+    $("monCreatorResult").innerHTML = `
+      <p class="muted">Multiple creators found. Select the correct account:</p>
+      ${data.map((p,i)=>`
+        <button class="quick" style="width:100%;margin:5px 0"
+          data-mon-creator="${i}">
+          <b>@${esc(p.username || "unknown")}</b>
+          <small>${esc(p.full_name || "No full name")}</small>
+        </button>
+      `).join("")}
+    `;
+
+    return;
+  }
+
+  await selectMonetizationCreator(data[0]);
+
+}catch(e){
+  $("monCreatorResult").innerHTML =
+    `<div class="empty">Search failed: ${esc(e.message)}</div>`;
+}
+}
+
+async function selectMonetizationCreator(p){
+
+monetizationCreator = p;
+
+const host = $("monCreatorResult");
+
+host.innerHTML = `
+<div class="creator-box">
+  <h3>Creator Account</h3>
+  <p><b>@${esc(p.username || "unknown")}</b></p>
+  <p class="muted">${esc(p.full_name || "No full name")}</p>
+  <p class="muted">Creator ID: ${esc(p.id)}</p>
+  <div id="monCurrentStatus" class="empty">Loading monetization status...</div>
+  <div class="toolbar">
+    <button class="btn green" id="monActivate">✓ Monetize Channel</button>
+    <button class="btn red" id="monDeactivate">✕ Demonetize Channel</button>
+  </div>
+  <p class="muted">
+    The creator will receive a notification when the FAMEWEB website
+    popup is connected.
+  </p>
+</div>
+`;
+
+$("monActivate").onclick = ()=>changeCreatorMonetization("monetized");
+$("monDeactivate").onclick = ()=>changeCreatorMonetization("demonetized");
+
+await loadCreatorMonetizationStatus();
+}
+
+async function loadCreatorMonetizationStatus(){
+
+if(!monetizationCreator)return;
+
+const box = $("monCurrentStatus");
+
+try{
+
+  const {data,error} = await db
+    .from("fameweb_creator_monetization")
+    .select("status,updated_at")
+    .eq("user_id",monetizationCreator.id)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+    box.innerHTML = `
+      <span class="tag">NOT MONETIZED</span>
+      <p class="muted">No monetization record exists yet.</p>
+    `;
+    return;
+  }
+
+  const active = data.status === "monetized";
+
+  box.innerHTML = `
+    <span class="tag" style="background:${active?"#10352e":"#49202c"};
+      color:${active?"#27d99c":"#ff7186"}">
+      ${active?"✓ MONETIZED":"✕ DEMONETIZED"}
+    </span>
+    <p class="muted">Last updated: ${esc(data.updated_at || "Unknown")}</p>
+  `;
+
+}catch(e){
+  box.innerHTML = `<div class="message">${esc(e.message)}</div>`;
+}
+}
+
+async function changeCreatorMonetization(status){
+
+if(!monetizationCreator)return;
+
+const isMonetizing = status === "monetized";
+
+const action = isMonetizing ? "MONETIZE" : "DEMONETIZE";
+
+if(!confirm(
+  `${action} @${monetizationCreator.username} channel?`
+))return;
+
+const buttons = ["monActivate","monDeactivate"];
+
+buttons.forEach(id=>{
+  if($(id))$(id).disabled = true;
+});
+
+try{
+
+  const {error} = await db.rpc("fameweb_admin_set_monetization",{
+    p_user_id:monetizationCreator.id,
+    p_status:status
+  });
+
+  if(error)throw error;
+
+  toast(
+    isMonetizing
+      ? "Creator channel monetized successfully!"
+      : "Creator channel demonetized successfully!"
+  );
+
+  await loadCreatorMonetizationStatus();
+
+}catch(e){
+
+  toast("Monetization failed: " + e.message);
+
+}finally{
+
+  buttons.forEach(id=>{
+    if($(id))$(id).disabled = false;
+  });
+
+}
+}
+
 /* SPOTLIGHT MANAGEMENT */
 
 let spotlightCreator=null;
@@ -1192,7 +1405,14 @@ const p=window._badgeSearchResults?.[Number(creatorBtn.dataset.creatorIndex)];
 if(p)await selectCreator(p);
 return;
 }
-
+const monCreatorBtn=e.target.closest("[data-mon-creator]");
+if(monCreatorBtn){
+  const p=monetizationSearchResults[
+    Number(monCreatorBtn.dataset.monCreator)
+  ];
+  if(p)await selectMonetizationCreator(p);
+  return;
+}
 const spotCreatorBtn=e.target.closest("[data-spot-creator]");
 if(spotCreatorBtn){
 const p=window._spotCreators?.[Number(spotCreatorBtn.dataset.spotCreator)];
