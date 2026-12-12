@@ -1,1 +1,19 @@
+alter table public.fameweb_admins enable row level security;
 
+grant select on public.fameweb_admins to authenticated;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename = 'fameweb_admins'
+      and policyname = 'Admins can verify themselves'
+  ) then
+    create policy "Admins can verify themselves"
+    on public.fameweb_admins
+    for select
+    to authenticated
+    using (user_id = auth.uid());
+  end if;
+end $$;
