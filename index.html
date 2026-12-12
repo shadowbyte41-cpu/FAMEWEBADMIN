@@ -1020,7 +1020,7 @@ const {data:existing,error:checkError}=await db
 .from("fameweb_creator_spotlights")
 .select("id")
 .eq("video_id",video.id)
-.eq("status","active")
+.eq("status","published")
 .limit(1);
 
 if(checkError)throw checkError;
@@ -1037,7 +1037,7 @@ video_id:video.id,
 video_title:video.title,
 starts_at:new Date().toISOString(),
 ends_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-status:"active",
+status:"published",
 placement_type:"sponsored",
 created_by:user.id
 });
@@ -1108,7 +1108,7 @@ ${spotlightRecords.map((v,i)=>`
 <td>${esc(v.placement_type)}</td>
 <td>
 <button class="btn yellow" data-spot-toggle="${i}">
-${v.status==="active"?"Deactivate":"Activate"}
+${v.status==="published"?"Deactivate":"Activate"}
 </button>
 <button class="btn red" data-spot-delete="${i}">
 Remove
@@ -1134,9 +1134,7 @@ async function toggleSpotlight(index){
 
 const v=spotlightRecords[index];
 if(!v)return;
-
-const next=v.status==="active"?"inactive":"active";
-
+const next=v.status==="published"?"unpublished":"published";
 if(!confirm(`Change Spotlight status to ${next}?`))return;
 
 try{
