@@ -7,10 +7,8 @@
 <meta name="theme-color" content="#080d18">
 <title>FAMEWEBADMIN | Super Admin</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
+:root {
   --bg:#080d18;
   --sidebar:#0c1423;
   --panel:#111c2e;
@@ -22,165 +20,281 @@
   --green:#27d99c;
   --red:#ff5870;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+button,input { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
 
-/* LOGIN */
-#login{
-  min-height:100vh;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(ellipse at top,#153765 0%,#080d18 65%);
+#login {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:radial-gradient(ellipse at top,#153765,#080d18 65%);
 }
-.login-card{
-  width:100%;max-width:410px;background:var(--panel);
-  border:1px solid var(--border);border-radius:20px;padding:30px;
+.login-card {
+  width:100%;
+  max-width:410px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
   box-shadow:0 20px 80px #0008;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--blue)}
-.subtitle{color:var(--muted);font-size:12px;margin:9px 0 25px}
-.field{
-  width:100%;padding:14px;margin:8px 0 16px;
-  background:#091222;border:1px solid var(--border);
-  color:white;border-radius:10px;outline:none;
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
 }
-.field:focus{border-color:var(--blue)}
-.primary{
-  width:100%;padding:14px;border:0;border-radius:10px;
-  color:white;background:var(--blue);font-weight:800;
+.logo span { color:var(--blue); }
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin:10px 0 25px;
 }
-.primary:disabled{opacity:.6}
-.message{font-size:13px;color:var(--red);margin-top:13px}
+.field {
+  width:100%;
+  padding:14px;
+  margin:9px 0 17px;
+  background:#091222;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:10px;
+  outline:none;
+}
+.field:focus { border-color:var(--blue); }
+.primary {
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:var(--blue);
+  font-weight:bold;
+}
+.primary:disabled { opacity:.6; }
+.message {
+  font-size:13px;
+  color:var(--red);
+  margin-top:13px;
+  line-height:1.5;
+}
+#app { min-height:100vh; }
 
-/* SIDEBAR */
-#app{min-height:100vh}
-.sidebar{
-  width:245px;position:fixed;inset:0 auto 0 0;
-  background:var(--sidebar);border-right:1px solid var(--border);
-  padding:24px 15px;display:flex;flex-direction:column;z-index:5;
+.sidebar {
+  width:245px;
+  position:fixed;
+  inset:0 auto 0 0;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:24px 15px;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
 }
-.brand{padding:5px 12px 25px}
-.brand small{display:block;color:var(--muted);margin-top:7px}
-.nav-label{
-  font-size:10px;color:#71849f;font-weight:800;
-  letter-spacing:1.5px;padding:15px 12px 8px;
+.brand { padding:5px 12px 25px; }
+.brand small {
+  display:block;
+  color:var(--muted);
+  margin-top:7px;
 }
-.nav button{
-  display:flex;align-items:center;gap:12px;width:100%;
-  padding:12px;border:0;border-radius:9px;background:transparent;
-  color:#a8b8d0;text-align:left;margin:3px 0;font-size:13px;
+.nav-label {
+  font-size:10px;
+  color:#71849f;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  padding:15px 12px 8px;
 }
-.nav button.active,.nav button:hover{
-  background:#142b4b;color:white;
+.nav button {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#a8b8d0;
+  text-align:left;
+  margin:3px 0;
+  font-size:13px;
 }
-.nav button.active{border-left:3px solid var(--blue)}
-.side-bottom{margin-top:auto}
-.admin-chip{
-  border-top:1px solid var(--border);padding:16px 8px 0;
-  font-size:12px;color:var(--muted);overflow-wrap:anywhere;
+.nav button.active,.nav button:hover {
+  background:#142b4b;
+  color:white;
 }
-.logout{
-  margin-top:13px;background:none;border:0;color:#ff7186;
+.nav button.active {
+  border-left:3px solid var(--blue);
+}
+.side-bottom { margin-top:auto; }
+.admin-chip {
+  border-top:1px solid var(--border);
+  padding:16px 8px 0;
+  font-size:12px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.logout {
+  margin-top:13px;
+  background:none;
+  border:0;
+  color:#ff7186;
   padding:9px;
 }
-
-/* MAIN */
-.main{margin-left:245px;padding:28px 32px;min-height:100vh}
-.topbar{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;margin-bottom:30px;
+.main {
+  margin-left:245px;
+  padding:28px 32px;
+  min-height:100vh;
 }
-.topbar h1{font-size:24px;margin:0}
-.topbar p{font-size:12px;color:var(--muted);margin:6px 0}
-.status{
-  font-size:11px;color:var(--green);background:#10352e;
-  padding:9px 12px;border-radius:20px;white-space:nowrap;
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
 }
-.grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+.topbar h1 { font-size:24px; margin:0; }
+.topbar p {
+  font-size:12px;
+  color:var(--muted);
+  margin:6px 0;
+}
+.status {
+  font-size:11px;
+  color:var(--green);
+  background:#10352e;
+  padding:9px 12px;
+  border-radius:20px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:16px;
 }
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:20px;min-width:0;
+.card,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  min-width:0;
 }
-.stat-name{color:var(--muted);font-size:12px}
-.stat-value{font-size:29px;font-weight:800;margin:12px 0 5px}
-.stat-note{font-size:11px;color:#71849f}
-.section-title{font-size:17px;margin:28px 0 15px}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:20px;margin-bottom:16px;
+.stat-name { color:var(--muted); font-size:12px; }
+.stat-value {
+  font-size:29px;
+  font-weight:bold;
+  margin:12px 0 5px;
 }
-.panel h3{font-size:15px;margin:0 0 15px}
-.quick-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+.stat-note { font-size:11px; color:#71849f; }
+.section-title { font-size:17px; margin:28px 0 15px; }
+.panel { margin-bottom:16px; }
+.panel h3 { font-size:15px; margin:0 0 15px; }
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
-.quick{
-  background:var(--panel2);border:1px solid var(--border);
-  padding:17px;border-radius:12px;color:white;text-align:left;
+.quick {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  color:white;
+  text-align:left;
 }
-.quick b{display:block;font-size:13px;margin-bottom:7px}
-.quick small{color:var(--muted)}
-.empty{
-  padding:25px;color:var(--muted);
-  text-align:center;font-size:13px;line-height:1.7;
+.quick b { display:block; font-size:13px; margin-bottom:7px; }
+.quick small { color:var(--muted); }
+.empty {
+  padding:25px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  line-height:1.7;
 }
-.mobile-header,.bottom-nav{display:none}
-#toast{
-  position:fixed;right:20px;bottom:20px;background:#15375c;
-  padding:13px 18px;border-radius:10px;z-index:20;font-size:13px;
+.mobile-header,.bottom-nav { display:none; }
+#toast {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#15375c;
+  padding:13px 18px;
+  border-radius:10px;
+  z-index:20;
+  font-size:13px;
+  max-width:90%;
 }
+#fatal {
+  color:white;
+  background:#080d18;
+  min-height:100vh;
+  padding:30px;
+  font-family:Arial,sans-serif;
+}
+#fatal p { color:#ff8292; line-height:1.6; }
 
-/* RESPONSIVE */
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .main{padding:23px}
+@media(max-width:900px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main { padding:23px; }
 }
-@media(max-width:600px){
-  .sidebar{display:none}
-  .main{margin:0;padding:16px 15px 100px}
-  .mobile-header{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:15px;background:var(--sidebar);
+@media(max-width:600px) {
+  .sidebar { display:none; }
+  .main { margin:0; padding:16px 15px 100px; }
+  .mobile-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    background:var(--sidebar);
     border-bottom:1px solid var(--border);
   }
-  .mobile-header .logo{font-size:19px}
-  .topbar{margin:22px 0}
-  .topbar h1{font-size:21px}
-  .topbar p{max-width:230px;line-height:1.5}
-  .grid{gap:10px}
-  .card{padding:14px}
-  .stat-value{font-size:24px}
-  .quick-grid{grid-template-columns:repeat(2,1fr)}
-  .quick{padding:14px}
-  .panel{padding:15px}
-  .bottom-nav{
-    display:flex;position:fixed;bottom:0;left:0;right:0;
-    background:var(--sidebar);border-top:1px solid var(--border);
+  .mobile-header .logo { font-size:19px; }
+  .topbar { margin:22px 0; }
+  .topbar h1 { font-size:21px; }
+  .grid { gap:10px; }
+  .card { padding:14px; }
+  .stat-value { font-size:24px; }
+  .quick-grid { grid-template-columns:repeat(2,1fr); }
+  .quick { padding:14px; }
+  .panel { padding:15px; }
+  .bottom-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:var(--sidebar);
+    border-top:1px solid var(--border);
     justify-content:space-around;
     padding:9px 3px calc(9px + env(safe-area-inset-bottom));
     z-index:10;
   }
-  .bottom-nav button{
-    background:none;border:0;color:var(--muted);
-    font-size:10px;display:flex;flex-direction:column;
-    align-items:center;gap:5px;
+  .bottom-nav button {
+    background:none;
+    border:0;
+    color:var(--muted);
+    font-size:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
   }
-  .bottom-nav button.active{color:#55a4ff}
-  .bottom-nav span{font-size:19px}
+  .bottom-nav button.active { color:#55a4ff; }
+  .bottom-nav span { font-size:19px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SUPER ADMIN LOGIN -->
+<div id="fatal" class="hidden">
+  <h2>FAMEWEBADMIN</h2>
+  <p id="fatalMessage"></p>
+  <button onclick="location.reload()">Reload Page</button>
+</div>
+
 <section id="login">
   <div class="login-card">
     <div class="logo">FAME<span>WEB</span> ADMIN</div>
@@ -195,15 +309,15 @@ button{cursor:pointer}
       <input class="field" id="password" type="password"
         placeholder="Password" required autocomplete="current-password">
 
-      <button class="primary" id="loginBtn">Secure Login →</button>
+      <button class="primary" id="loginBtn" type="submit">
+        Secure Login →
+      </button>
       <div id="loginError" class="message"></div>
     </form>
-
     <p class="subtitle">Authorized administrators only.</p>
   </div>
 </section>
 
-<!-- ADMIN APPLICATION -->
 <div id="app" class="hidden">
 
   <aside class="sidebar">
@@ -248,7 +362,6 @@ button{cursor:pointer}
       </div>
       <div class="status">● SECURE SESSION</div>
     </div>
-
     <div id="content"></div>
   </main>
 
@@ -263,323 +376,300 @@ button{cursor:pointer}
 
 <div id="toast" class="hidden"></div>
 
+<script
+  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+  onerror="document.getElementById('fatal').classList.remove('hidden');document.getElementById('login').classList.add('hidden');document.getElementById('fatalMessage').textContent='Supabase library could not load. Check your internet connection or CDN access.'">
+</script>
+
 <script>
-/* SUPABASE CONNECTION */
+"use strict";
 
-const SUPABASE_URL =
-  "https://iucfbaedwkoafklwrdwt.supabase.co";
+(function () {
+  const SUPABASE_URL =
+    "https://iucfbaedwkoafklwrdwt.supabase.co";
 
-const SUPABASE_ANON_KEY =
-  "sb_publishable_iQph8YKaQh7naUmv7m1_gw_bJuwzJKC";
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_iQph8YKaQh7naUmv7m1_gw_bJuwzJKC";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+  const $ = id => document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+  function fatal(message) {
+    $("login").classList.add("hidden");
+    $("app").classList.add("hidden");
+    $("fatal").classList.remove("hidden");
+    $("fatalMessage").textContent = message;
+  }
 
-let currentUser = null;
+  function toast(message) {
+    $("toast").textContent = message;
+    $("toast").classList.remove("hidden");
+    setTimeout(() => $("toast").classList.add("hidden"), 2800);
+  }
 
-const pages = {
-  users:"Users Management",
-  videos:"Videos Management",
-  reports:"Reports Management",
-  monetization:"Monetization Management",
-  badges:"Creator Badges",
-  spotlight:"Spotlight Videos",
-  activity:"Admin Activity Logs",
-  settings:"Admin Settings"
-};
-
-/* NOTIFICATIONS */
-
-function toast(message){
-  $("toast").textContent = message;
-  $("toast").classList.remove("hidden");
-  setTimeout(() => {
-    $("toast").classList.add("hidden");
-  },2800);
-}
-
-/* LOGIN AND SESSION */
-
-function showLogin(){
-  $("app").classList.add("hidden");
-  $("login").classList.remove("hidden");
-}
-
-function showApp(user){
-  currentUser = user;
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("adminEmail").textContent = user.email || "Super Admin";
-  openPage("dashboard");
-}
-
-/* VERIFY SUPER ADMIN USING DATABASE */
-
-async function verifyAdmin(user){
-  const {data,error} = await db
-    .from("fameweb_admins")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  if(error) throw error;
-
-  return !!data;
-}
-
-async function checkSession(){
-  const {data,error} = await db.auth.getSession();
-
-  if(error || !data.session){
-    showLogin();
+  if (!window.supabase || !window.supabase.createClient) {
+    fatal("Supabase library is not available. Check your internet connection and reload.");
     return;
   }
 
-  try{
-    const allowed = await verifyAdmin(data.session.user);
+  let db;
 
-    if(allowed){
-      showApp(data.session.user);
-    }else{
-      await db.auth.signOut();
-      showLogin();
-      $("loginError").textContent =
-        "This account is not an authorized Super Admin.";
-    }
-  }catch(error){
-    showLogin();
-    $("loginError").textContent =
-      "Admin verification failed: " + error.message;
+  try {
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+  } catch (error) {
+    fatal("Supabase initialization failed: " + error.message);
+    return;
   }
-}
 
-/* LOGIN FORM */
+  let currentUser = null;
 
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
+  const pageNames = {
+    dashboard:"Dashboard",
+    users:"Users Management",
+    videos:"Videos Management",
+    reports:"Reports Management",
+    monetization:"Monetization Management",
+    badges:"Creator Badges",
+    spotlight:"Spotlight Videos",
+    activity:"Admin Activity Logs",
+    settings:"Admin Settings"
+  };
 
-  const btn = $("loginBtn");
-  btn.disabled = true;
-  btn.textContent = "Verifying...";
-  $("loginError").textContent = "";
+  const descriptions = {
+    users:"Creator accounts and profile management.",
+    videos:"Review and manage platform videos.",
+    reports:"Review reports submitted by users.",
+    monetization:"Review creator monetization applications.",
+    badges:"Assign and manage official creator badges.",
+    spotlight:"Manage selected sponsored Spotlight videos.",
+    activity:"Review administrative activity.",
+    settings:"Admin account and platform settings."
+  };
 
-  try{
-    const {data,error} = await db.auth.signInWithPassword({
-      email:$("email").value.trim(),
-      password:$("password").value
+  function showLogin() {
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  }
+
+  function showApp(user) {
+    currentUser = user;
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("adminEmail").textContent = user.email || "Super Admin";
+    openPage("dashboard");
+  }
+
+  async function verifyAdmin(user) {
+    const { data, error } = await db
+      .from("fameweb_admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    return !!data;
+  }
+
+  async function countRows(table) {
+    try {
+      const { count, error } = await db
+        .from(table)
+        .select("*", { count:"exact", head:true });
+
+      if (error) return "—";
+      return (count ?? 0).toLocaleString();
+    } catch (_) {
+      return "—";
+    }
+  }
+
+  async function dashboard() {
+    $("content").innerHTML = `
+      <div class="grid">
+        <div class="card">
+          <div class="stat-name">TOTAL USERS</div>
+          <div class="stat-value" id="usersCount">...</div>
+          <div class="stat-note">Registered profiles</div>
+        </div>
+        <div class="card">
+          <div class="stat-name">TOTAL VIDEOS</div>
+          <div class="stat-value" id="videosCount">...</div>
+          <div class="stat-note">Uploaded videos</div>
+        </div>
+        <div class="card">
+          <div class="stat-name">ADMIN ACCESS</div>
+          <div class="stat-value" style="font-size:21px;color:var(--green)">ACTIVE</div>
+          <div class="stat-note">Super Admin verified</div>
+        </div>
+        <div class="card">
+          <div class="stat-name">PLATFORM</div>
+          <div class="stat-value" style="font-size:21px;color:var(--blue)">ONLINE</div>
+          <div class="stat-note">Control center</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Quick Management</h2>
+
+      <div class="panel">
+        <div class="quick-grid">
+          <button class="quick" data-page="users">
+            <b>♙ Manage Users</b><small>Creator profiles</small>
+          </button>
+          <button class="quick" data-page="videos">
+            <b>▣ Manage Videos</b><small>Uploaded videos</small>
+          </button>
+          <button class="quick" data-page="reports">
+            <b>⚑ Reports</b><small>User reports</small>
+          </button>
+          <button class="quick" data-page="monetization">
+            <b>＄ Monetization</b><small>Creator applications</small>
+          </button>
+          <button class="quick" data-page="badges">
+            <b>✦ Creator Badges</b><small>Badge management</small>
+          </button>
+          <button class="quick" data-page="spotlight">
+            <b>◈ Spotlight</b><small>Sponsored videos</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>System Overview</h3>
+        <div class="empty">
+          Your Super Admin session is active.<br>
+          Database statistics are being checked.
+        </div>
+      </div>
+    `;
+
+    $("usersCount").textContent = await countRows("profiles");
+    $("videosCount").textContent = await countRows("videos");
+  }
+
+  async function openPage(page) {
+    if (!pageNames[page]) return;
+
+    $("pageTitle").textContent = pageNames[page];
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+      button.classList.toggle("active", button.dataset.page === page);
     });
 
-    if(error) throw error;
-
-    const allowed = await verifyAdmin(data.user);
-
-    if(!allowed){
-      await db.auth.signOut();
-      throw new Error(
-        "Your account is not authorized as Super Admin."
-      );
+    if (page === "dashboard") {
+      await dashboard();
+      return;
     }
 
-    showApp(data.user);
-
-  }catch(error){
-    $("loginError").textContent = error.message;
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "Secure Login →";
-  }
-});
-
-/* LOGOUT */
-
-async function logout(){
-  const {error} = await db.auth.signOut();
-
-  if(error){
-    toast(error.message);
-    return;
+    $("content").innerHTML = `
+      <div class="panel">
+        <h3>${pageNames[page]}</h3>
+        <p style="color:var(--muted);font-size:13px">
+          ${descriptions[page]}
+        </p>
+        <div class="empty">
+          Login and navigation are active.<br>
+          This management module needs to be connected to your existing database schema.
+          <br><br>
+          No account or video changes are being simulated.
+        </div>
+      </div>
+    `;
   }
 
-  currentUser = null;
-  showLogin();
-  toast("Logged out successfully");
-}
+  async function checkSession() {
+    try {
+      const { data, error } = await db.auth.getSession();
+      if (error) throw error;
 
-$("logoutBtn").addEventListener("click",logout);
-$("mobileLogout").addEventListener("click",logout);
+      if (!data.session) {
+        showLogin();
+        return;
+      }
 
-/* DATABASE STATISTICS */
+      const allowed = await verifyAdmin(data.session.user);
 
-async function countRows(table){
-  const {count,error} = await db
-    .from(table)
-    .select("*",{count:"exact",head:true});
+      if (!allowed) {
+        await db.auth.signOut();
+        showLogin();
+        $("loginError").textContent =
+          "This account is not an authorized Super Admin.";
+        return;
+      }
 
-  if(error) return "—";
+      showApp(data.session.user);
+    } catch (error) {
+      showLogin();
+      $("loginError").textContent =
+        "Session verification failed: " + error.message;
+    }
+  }
 
-  return (count ?? 0).toLocaleString();
-}
+  $("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-/* DASHBOARD */
+    const button = $("loginBtn");
+    button.disabled = true;
+    button.textContent = "Verifying...";
+    $("loginError").textContent = "";
 
-async function dashboard(){
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email:$("email").value.trim(),
+        password:$("password").value
+      });
 
-  $("content").innerHTML = `
-    <div class="grid">
+      if (error) throw error;
 
-      <div class="card">
-        <div class="stat-name">TOTAL USERS</div>
-        <div class="stat-value" id="usersCount">...</div>
-        <div class="stat-note">Registered profiles</div>
-      </div>
+      const allowed = await verifyAdmin(data.user);
 
-      <div class="card">
-        <div class="stat-name">TOTAL VIDEOS</div>
-        <div class="stat-value" id="videosCount">...</div>
-        <div class="stat-note">Uploaded videos</div>
-      </div>
+      if (!allowed) {
+        await db.auth.signOut();
+        throw new Error("Your account is not authorized as Super Admin.");
+      }
 
-      <div class="card">
-        <div class="stat-name">ADMIN ACCESS</div>
-        <div class="stat-value" style="font-size:21px;color:var(--green)">
-          ACTIVE
-        </div>
-        <div class="stat-note">Super Admin verified</div>
-      </div>
+      showApp(data.user);
 
-      <div class="card">
-        <div class="stat-name">PLATFORM</div>
-        <div class="stat-value" style="font-size:21px;color:var(--blue)">
-          ONLINE
-        </div>
-        <div class="stat-note">Control center</div>
-      </div>
-
-    </div>
-
-    <h2 class="section-title">Quick Management</h2>
-
-    <div class="panel">
-      <div class="quick-grid">
-
-        <button class="quick" data-page="users">
-          <b>♙ Manage Users</b>
-          <small>Creator profiles</small>
-        </button>
-
-        <button class="quick" data-page="videos">
-          <b>▣ Manage Videos</b>
-          <small>Uploaded videos</small>
-        </button>
-
-        <button class="quick" data-page="reports">
-          <b>⚑ Reports</b>
-          <small>User reports</small>
-        </button>
-
-        <button class="quick" data-page="monetization">
-          <b>＄ Monetization</b>
-          <small>Creator applications</small>
-        </button>
-
-        <button class="quick" data-page="badges">
-          <b>✦ Creator Badges</b>
-          <small>Badge management</small>
-        </button>
-
-        <button class="quick" data-page="spotlight">
-          <b>◈ Spotlight</b>
-          <small>Sponsored videos</small>
-        </button>
-
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>System Overview</h3>
-      <div class="empty">
-        Your Super Admin session is active.<br>
-        Management modules will be connected in the next development phase.
-      </div>
-    </div>
-  `;
-
-  $("usersCount").textContent = await countRows("profiles");
-  $("videosCount").textContent = await countRows("videos");
-}
-
-/* PAGE NAVIGATION */
-
-const descriptions = {
-  users:"Creator accounts and profile management.",
-  videos:"Review and manage platform videos.",
-  reports:"Review reports submitted by users.",
-  monetization:"Review creator monetization applications.",
-  badges:"Assign and manage official creator badges.",
-  spotlight:"Manage selected sponsored Spotlight videos.",
-  activity:"Review administrative activity.",
-  settings:"Admin account and platform settings."
-};
-
-async function openPage(page){
-
-  $("pageTitle").textContent =
-    page === "dashboard" ? "Dashboard" : pages[page];
-
-  document.querySelectorAll("[data-page]").forEach(button=>{
-    button.classList.toggle(
-      "active",
-      button.dataset.page === page
-    );
+    } catch (error) {
+      $("loginError").textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Secure Login →";
+    }
   });
 
-  if(page === "dashboard"){
-    await dashboard();
-    return;
+  async function logout() {
+    try {
+      const { error } = await db.auth.signOut();
+      if (error) throw error;
+
+      currentUser = null;
+      showLogin();
+      toast("Logged out successfully");
+    } catch (error) {
+      toast(error.message);
+    }
   }
 
-  $("content").innerHTML = `
-    <div class="panel">
-      <h3>${pages[page]}</h3>
-      <p style="color:var(--muted);font-size:13px">
-        ${descriptions[page]}
-      </p>
-      <div class="empty">
-        This module is ready for database integration.
-        <br>
-        Its management functions will be added in the next phase.
-      </div>
-    </div>
-  `;
-}
+  $("logoutBtn").addEventListener("click", logout);
+  $("mobileLogout").addEventListener("click", logout);
 
-/* NAVIGATION EVENTS */
+  document.addEventListener("click", function(event) {
+    const button = event.target.closest("[data-page]");
+    if (button) openPage(button.dataset.page);
+  });
 
-document.addEventListener("click",event=>{
-  const button = event.target.closest("[data-page]");
+  db.auth.onAuthStateChange(function(event) {
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+      showLogin();
+    }
+  });
 
-  if(button){
-    openPage(button.dataset.page);
-  }
-});
-
-/* AUTH SESSION EVENTS */
-
-db.auth.onAuthStateChange(event=>{
-  if(event === "SIGNED_OUT"){
-    currentUser = null;
-    showLogin();
-  }
-});
-
-/* START APPLICATION */
-
-checkSession();
-
+  checkSession();
+})();
 </script>
+
 </body>
 </html>
