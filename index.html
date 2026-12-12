@@ -1,19 +1,359 @@
-alter table public.fameweb_admins enable row level security;
 
-grant select on public.fameweb_admins to authenticated;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>FAMEWEBADMIN | Super Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --bg:#080d18;--panel:#101a2b;--panel2:#142137;
+ --border:#24344c;--blue:#2585ff;--text:#f2f6ff;
+ --muted:#91a3bd;--green:#26d99b;--red:#ff5570;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(ellipse at top,#14315c 0%,#080d18 65%)}
+.login-card{width:100%;max-width:410px;background:var(--panel);
+ border:1px solid var(--border);border-radius:20px;padding:30px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.subtitle{color:var(--muted);font-size:13px;margin:9px 0 25px}
+.field{width:100%;padding:14px;margin:7px 0 14px;
+ background:#091222;border:1px solid var(--border);
+ color:white;border-radius:10px;outline:none}
+.field:focus{border-color:var(--blue)}
+.primary{width:100%;padding:14px;border:0;border-radius:10px;
+ color:white;background:var(--blue);font-weight:800}
+.message{font-size:13px;color:var(--red);margin-top:12px}
+#app{min-height:100vh}
+.sidebar{width:245px;position:fixed;inset:0 auto 0 0;
+ background:#0c1423;border-right:1px solid var(--border);
+ padding:24px 15px;display:flex;flex-direction:column;z-index:5}
+.brand{padding:5px 12px 27px}
+.brand small{display:block;color:var(--muted);margin-top:7px}
+.nav-label{font-size:10px;color:#71849f;font-weight:800;
+ letter-spacing:1.5px;padding:15px 12px 8px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;
+ padding:12px;border:0;border-radius:9px;background:transparent;
+ color:#a8b8d0;text-align:left;margin:3px 0;font-size:13px}
+.nav button.active,.nav button:hover{background:#142b4b;color:white}
+.nav button.active{border-left:3px solid var(--blue)}
+.side-bottom{margin-top:auto}
+.admin-chip{border-top:1px solid var(--border);padding:17px 8px 0;
+ font-size:12px;color:var(--muted)}
+.main{margin-left:245px;padding:28px 32px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:30px}
+.topbar h1{font-size:24px;margin:0}
+.topbar p{font-size:12px;color:var(--muted);margin:6px 0}
+.status{font-size:11px;color:var(--green);background:#10352e;
+ padding:9px 12px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;min-width:0}
+.stat-name{color:var(--muted);font-size:12px}
+.stat-value{font-size:29px;font-weight:800;margin:12px 0 5px}
+.stat-note{font-size:11px;color:#71849f}
+.section-title{font-size:17px;margin:28px 0 15px}
+.panel{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:15px;margin:0 0 15px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick{background:var(--panel2);border:1px solid var(--border);
+ padding:17px;border-radius:12px;color:white;text-align:left}
+.quick b{display:block;font-size:13px;margin-bottom:7px}
+.quick small{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:440px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);
+ font-size:12px}
+th{color:var(--muted);font-weight:600}
+td{color:#dce7f7}
+.empty{padding:25px;color:var(--muted);text-align:center;font-size:13px}
+#toast{position:fixed;right:20px;bottom:20px;background:#15375c;
+ padding:13px 18px;border-radius:10px;z-index:20;font-size:13px}
+.mobile-header,.bottom-nav{display:none}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main{padding:23px}
+}
+@media(max-width:600px){
+ .sidebar{display:none}
+ .main{margin:0;padding:16px 15px 95px}
+ .mobile-header{display:flex;justify-content:space-between;
+ align-items:center;padding:15px;background:#0c1423;
+ border-bottom:1px solid var(--border)}
+ .mobile-header .logo{font-size:19px}
+ .topbar{margin:22px 0}
+ .topbar h1{font-size:21px}
+ .status{font-size:9px}
+ .grid{gap:10px}
+ .card{padding:14px}
+ .stat-value{font-size:24px}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;
+ background:#0c1423;border-top:1px solid var(--border);
+ justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+ z-index:10}
+ .bottom-nav button{background:none;border:0;color:#91a3bd;
+ font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+ .bottom-nav button.active{color:#55a4ff}
+ .bottom-nav span{font-size:19px}
+ .panel{padding:15px}
+}
+</style>
+</head>
+<body>
 
-do $$
-begin
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'public'
-      and tablename = 'fameweb_admins'
-      and policyname = 'Admins can verify themselves'
-  ) then
-    create policy "Admins can verify themselves"
-    on public.fameweb_admins
-    for select
-    to authenticated
-    using (user_id = auth.uid());
-  end if;
-end $$;
+<section id="login">
+ <div class="login-card">
+  <div class="logo">FAME<span>WEB</span> ADMIN</div>
+  <div class="subtitle">SUPER ADMINISTRATION PORTAL</div>
+  <form id="loginForm">
+   <label>Email address</label>
+   <input class="field" id="email" type="email"
+    placeholder="Admin email" required autocomplete="username">
+   <label>Password</label>
+   <input class="field" id="password" type="password"
+    placeholder="Password" required autocomplete="current-password">
+   <button class="primary" id="loginBtn">Secure Login →</button>
+   <div id="loginError" class="message"></div>
+  </form>
+  <p class="subtitle">Authorized administrators only.</p>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="brand">
+   <div class="logo">FAME<span>WEB</span></div>
+   <small>ADMIN CONTROL CENTER</small>
+  </div>
+  <div class="nav">
+   <div class="nav-label">MAIN MENU</div>
+   <button class="active" data-page="dashboard">▦ Dashboard</button>
+   <button data-page="users">♙ Users</button>
+   <button data-page="videos">▣ Videos</button>
+   <div class="nav-label">MANAGEMENT</div>
+   <button data-page="reports">⚑ Reports</button>
+   <button data-page="monetization">＄ Monetization</button>
+   <button data-page="badges">✦ Creator Badges</button>
+   <button data-page="spotlight">◈ Spotlight Videos</button>
+   <div class="nav-label">SYSTEM</div>
+   <button data-page="activity">◷ Activity Logs</button>
+  </div>
+  <div class="side-bottom">
+   <button data-page="settings" style="background:none;border:0;color:#a8b8d0;padding:12px">⚙ Settings</button>
+   <div class="admin-chip" id="adminEmail"></div>
+   <button id="logoutBtn" style="margin-top:13px;background:none;border:0;color:#ff7186;padding:8px">↪ Logout</button>
+  </div>
+ </aside>
+
+ <header class="mobile-header">
+  <div class="logo">FAME<span>WEB</span> ADMIN</div>
+  <button id="mobileLogout" style="background:none;border:0;color:#ff7186">Logout</button>
+ </header>
+
+ <main class="main">
+  <div class="topbar">
+   <div>
+    <h1 id="pageTitle">Dashboard</h1>
+    <p>Welcome to your FAMEWEB control center.</p>
+   </div>
+   <div class="status">● SECURE SESSION</div>
+  </div>
+  <div id="content"></div>
+ </main>
+
+ <nav class="bottom-nav">
+  <button class="active" data-page="dashboard"><span>▦</span>Home</button>
+  <button data-page="users"><span>♙</span>Users</button>
+  <button data-page="videos"><span>▣</span>Videos</button>
+  <button data-page="reports"><span>⚑</span>Reports</button>
+  <button data-page="settings"><span>⚙</span>Settings</button>
+ </nav>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+const SUPABASE_URL = "https://iucfbaedwkoafklwrdwt.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let activePage = "dashboard";
+
+function toast(message){
+ $("toast").textContent = message;
+ $("toast").classList.remove("hidden");
+ setTimeout(()=>$("toast").classList.add("hidden"),2800);
+}
+
+function showLogin(){
+ $("app").classList.add("hidden");
+ $("login").classList.remove("hidden");
+}
+
+function showApp(user){
+ currentUser=user;
+ $("login").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("adminEmail").textContent=user.email;
+ openPage("dashboard");
+}
+
+async function verifyAdmin(user){
+ const {data,error}=await db.from("fameweb_admins")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
+ if(error) throw error;
+ return !!data;
+}
+
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error || !data.session) return showLogin();
+ try{
+  const allowed=await verifyAdmin(data.session.user);
+  if(allowed) showApp(data.session.user);
+  else{
+   await db.auth.signOut();
+   showLogin();
+   $("loginError").textContent="This account is not an authorized Super Admin.";
+  }
+ }catch(e){
+  showLogin();
+  $("loginError").textContent="Admin verification failed. Check database permissions.";
+ }
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("loginBtn");
+ btn.disabled=true;
+ btn.textContent="Verifying...";
+ $("loginError").textContent="";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+  if(error) throw error;
+  const allowed=await verifyAdmin(data.user);
+  if(!allowed){
+   await db.auth.signOut();
+   throw new Error("Your account is not authorized as Super Admin.");
+  }
+  showApp(data.user);
+ }catch(e){
+  $("loginError").textContent=e.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Secure Login →";
+ }
+});
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ showLogin();
+ toast("Logged out successfully");
+}
+$("logoutBtn").onclick=logout;
+$("mobileLogout").onclick=logout;
+
+async function countRows(table){
+ const {count,error}=await db.from(table)
+  .select("*",{count:"exact",head:true});
+ if(error) return "—";
+ return (count??0).toLocaleString();
+}
+
+async function dashboard(){
+ $("content").innerHTML=`
+ <div class="grid">
+  <div class="card"><div class="stat-name">TOTAL USERS</div>
+   <div class="stat-value" id="usersCount">...</div><div class="stat-note">Registered profiles</div></div>
+  <div class="card"><div class="stat-name">TOTAL VIDEOS</div>
+   <div class="stat-value" id="videosCount">...</div><div class="stat-note">Uploaded videos</div></div>
+  <div class="card"><div class="stat-name">ADMIN ACCESS</div>
+   <div class="stat-value" style="font-size:21px;color:var(--green)">ACTIVE</div><div class="stat-note">Super Admin verified</div></div>
+  <div class="card"><div class="stat-name">PLATFORM</div>
+   <div class="stat-value" style="font-size:21px;color:var(--blue)">ONLINE</div><div class="stat-note">FAMEWEB control center</div></div>
+ </div>
+ <h2 class="section-title">Quick Management</h2>
+ <div class="panel"><div class="quick-grid">
+  <button class="quick" data-page="users"><b>♙ Manage Users</b><small>View creator profiles</small></button>
+  <button class="quick" data-page="videos"><b>▣ Manage Videos</b><small>Review uploaded videos</small></button>
+  <button class="quick" data-page="reports"><b>⚑ Reports</b><small>Review user reports</small></button>
+  <button class="quick" data-page="monetization"><b>＄ Monetization</b><small>Creator applications</small></button>
+  <button class="quick" data-page="badges"><b>✦ Creator Badges</b><small>Assign creator badges</small></button>
+  <button class="quick" data-page="spotlight"><b>◈ Spotlight</b><small>Manage featured videos</small></button>
+ </div></div>
+ <div class="panel"><h3>System Overview</h3>
+  <div class="empty">Your Super Admin session is active. Management modules are being configured.</div>
+ </div>`;
+ $("usersCount").textContent=await countRows("profiles");
+ $("videosCount").textContent=await countRows("videos");
+}
+
+const pages={
+ users:"Users Management",
+ videos:"Videos Management",
+ reports:"Reports Management",
+ monetization:"Monetization Management",
+ badges:"Creator Badges",
+ spotlight:"Spotlight Videos",
+ activity:"Admin Activity Logs",
+ settings:"Admin Settings"
+};
+
+async function openPage(page){
+ activePage=page;
+ $("pageTitle").textContent=page==="dashboard"?"Dashboard":pages[page];
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ if(page==="dashboard") return dashboard();
+ const descriptions={
+ users:"Creator accounts and profile management.",
+ videos:"Review and manage platform videos.",
+ reports:"Review reports submitted by users.",
+ monetization:"Review creator monetization applications.",
+ badges:"Assign and manage official creator badges.",
+ spotlight:"Manage selected sponsored Spotlight videos.",
+ activity:"Review administrative activity.",
+ settings:"Admin account and platform settings."
+ };
+ $("content").innerHTML=`
+ <div class="panel">
+  <h3>${pages[page]}</h3>
+  <p style="color:var(--muted);font-size:13px">${descriptions[page]}</p>
+  <div class="empty">This module will be connected to the verified database schema in the next development step.</div>
+ </div>`;
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-page]");
+ if(b) openPage(b.dataset.page);
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT") showLogin();
+});
+
+checkSession();
+</script>
+</body>
+</html>
