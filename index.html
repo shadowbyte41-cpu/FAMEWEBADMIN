@@ -135,6 +135,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d4ff;font-size:11px;max
 <button data-page="dashboard" class="active">▦ Dashboard</button>
 <button data-page="users">♙ Users</button>
 <button data-page="videos">▣ Videos</button>
+<button data-page="shorts">▣ Shorts</button>
 <div class="nav-label">MANAGEMENT</div>
 <button data-page="reports">⚑ Reports</button>
 <button data-page="monetization">＄ Monetization</button>
@@ -170,6 +171,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d4ff;font-size:11px;max
 <button data-page="dashboard" class="active"><span>▦</span>Home</button>
 <button data-page="users"><span>♙</span>Users</button>
 <button data-page="videos"><span>▣</span>Videos</button>
+<button data-page="shorts"><span>▣</span>Shorts</button>
 <button data-page="spotlight"><span>◈</span>Spotlight</button>
 <button data-page="settings"><span>⚙</span>Settings</button>
 </nav>
@@ -233,6 +235,8 @@ const badgeStyles={
 const config={
 users:{table:"profiles",title:"Users Management"},
 videos:{table:"videos",title:"Videos Management"},
+shorts:{table:"fameweb_shorts",title:"Shorts Management"},
+shortReports:{table:"fameweb_short_reports",title:"Shorts Reports"},
 reports:{table:"reports",title:"Reports Management"},
 monetization:{table:"fameweb_monetization_applications",title:"Monetization"},
 spotlight:{table:"fameweb_creator_spotlights",title:"Spotlight Videos"},
@@ -335,6 +339,8 @@ ${countCard("MONETIZATION","...","Applications")}
 <div class="quick-grid">
 ${quick("users","♙ Manage Users","Creator profiles")}
 ${quick("videos","▣ Manage Videos","Uploaded videos")}
+${quick("shorts","▣ Manage Shorts","Review, edit or delete Shorts")}
+${quick("shortReports","⚑ Shorts Reports","Review reports about Shorts")}
 ${quick("reports","⚑ Reports","User reports")}
 ${quick("monetization","＄ Monetization","Creator applications")}
 ${quick("badges","✦ Creator Badges","Assign creator badges")}
@@ -391,9 +397,9 @@ ${keys.map(k=>`<td>${esc(pretty(r[k]).slice(0,120))}</td>`).join("")}
 <td>
 <button class="btn" data-action="edit" data-index="${i}">View / Edit</button>
 ${page==="users"?`<button class="btn yellow" data-action="suspend" data-index="${i}">Suspend / Restore</button>`:""}
-${page==="reports"?`<button class="btn green" data-action="resolve" data-index="${i}">Resolve</button><button class="btn gray" data-action="dismiss" data-index="${i}">Dismiss</button>`:""}
+${page==="reports"||page==="shortReports"?`<button class="btn green" data-action="resolve" data-index="${i}">Resolve</button><button class="btn gray" data-action="dismiss" data-index="${i}">Dismiss</button>`:""}
 ${page==="monetization"?`<button class="btn green" data-action="approve" data-index="${i}">Approve</button><button class="btn red" data-action="reject" data-index="${i}">Reject</button>`:""}
-${page==="videos"?`<button class="btn red" data-action="delete" data-index="${i}">Delete</button>`:""}
+${page==="videos"||page==="shorts"?`<button class="btn red" data-action="delete" data-index="${i}">Delete</button>`:""}
 </td>
 </tr>
 `).join("")}
@@ -406,6 +412,8 @@ function pageDescription(page){
 const d={
 users:"Browse creator profiles. Suspend or restore accounts using the FAMEWEB moderation system.",
 videos:"Browse uploaded videos. Deleting permanently removes the selected database row.",
+shorts:"Review uploaded Shorts. Use View / Edit to inspect a Short and Delete to remove it from FAMEWEB.",
+shortReports:"Review reports submitted about FAMEWEB Shorts. Update status to resolved or dismissed.",
 reports:"Review reports and update their status when a status column exists.",
 monetization:"Review applications and approve or reject using an existing status column.",
 spotlight:"Manage selected videos promoted in FAMEWEB Spotlight.",
